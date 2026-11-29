@@ -11,6 +11,7 @@ const videos = [
     poster: 'video/lypliany-video-poster.jpg',
     full: 'video/lypliany-video-full.mp4',
     fullMb: 191,
+    youtube: 'https://youtu.be/ZAa2pvN7cbU',
   },
 ];
 ---
@@ -43,6 +44,11 @@ const videos = [
           <p class="mt-3">
             <a class="font-semibold text-accent underline underline-offset-4" href={`${MEDIA_BASE}/${v.full}`} download>
               Завантажити у повній якості (mp4, {v.fullMb} МБ)
+            </a>
+          </p>
+          <p class="mt-3">
+            <a class="font-semibold text-accent underline underline-offset-4" href={v.youtube} target="_blank" rel="noopener noreferrer">
+              Це відео також на YouTube
             </a>
           </p>
         </li>

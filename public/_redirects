@@ -2,3 +2,5 @@
 # Якщо посилання на Диск зміниться, оновити тут і в src/lib/links.ts.
 /media https://drive.google.com/drive/folders/1LNljr6CmOLdBsSy_bVQZA-bPqDd_iTqn?usp=sharing 302
 /media/ https://drive.google.com/drive/folders/1LNljr6CmOLdBsSy_bVQZA-bPqDd_iTqn?usp=sharing 302
+/youtube  https://youtu.be/ZAa2pvN7cbU  302
+/youtube/  https://youtu.be/ZAa2pvN7cbU  302
