@@ -20,7 +20,7 @@ put() {
     video/*-720p.mp4|video/*-poster.jpg) ;;
     *) args+=(--content-disposition attachment) ;;  # на програвання <audio> не впливає
   esac
-  if npx --yes wrangler r2 object put "$BUCKET/$key" "${args[@]}" >/dev/null 2>&1; then echo "ok   $key"; else echo "FAIL $key"; fi
+  if out=$(npx --yes wrangler r2 object put "$BUCKET/$key" "${args[@]}" 2>&1); then echo "ok   $key"; else echo "FAIL $key"; echo "$out" | grep -iE "error|✘|login|token|auth" | head -3 | sed 's/^/     /'; fi
 }
 export -f put
 
