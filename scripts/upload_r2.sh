@@ -12,10 +12,14 @@ export BUCKET="${BUCKET:-lypliany-media}"
 put() {
   f="$1"; key="${f#upload-r2/}"
   case "${f##*.}" in
-    jpg|jpeg) type=image/jpeg ;; png) type=image/png ;; mp3) type=audio/mpeg ;; *) type=application/octet-stream ;;
+    jpg|jpeg) type=image/jpeg ;; png) type=image/png ;; mp3) type=audio/mpeg ;; mp4) type=video/mp4 ;; *) type=application/octet-stream ;;
   esac
   args=(--file "$f" --content-type "$type" --remote)
-  args+=(--content-disposition attachment)  # на програвання <audio> не впливає
+  # video/*-720p.mp4 і постер програються на сторінці, тому без «attachment»; повна версія — лише для завантаження
+  case "$key" in
+    video/*-720p.mp4|video/*-poster.jpg) ;;
+    *) args+=(--content-disposition attachment) ;;  # на програвання <audio> не впливає
+  esac
   if npx --yes wrangler r2 object put "$BUCKET/$key" "${args[@]}" >/dev/null 2>&1; then echo "ok   $key"; else echo "FAIL $key"; fi
 }
 export -f put
